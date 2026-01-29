@@ -1,0 +1,44 @@
+Add game history and score tracking to the existing Tic-Tac-Toe multiplayer server.
+
+CURRENT CODE STRUCTURE:
+- server/index.js - Express + Socket.io server with game logic
+- Games stored in Map: games = new Map()
+- Players: { X: {id, name}, O: {id, name} }
+- Game state: { id, players, board, currentPlayer, winner, isDraw, gameOver }
+
+REQUIREMENTS:
+
+1. Score Tracking System
+   - Track wins/losses/draws per player name
+   - Store in memory (use a Map: playerStats = new Map())
+   - Structure: { name: { wins: 0, losses: 0, draws: 0, gamesPlayed: 0 } }
+
+2. Game History
+   - Store completed games (last 50 games max)
+   - Include: gameId, players, winner, endTime, moves (optional)
+   - Use array: gameHistory = []
+
+3. Update server/index.js:
+   - When game ends, update player stats
+   - Save game to history
+   - Add REST API endpoints:
+     * GET /api/stats - List all player stats sorted by wins
+     * GET /api/stats/:playerName - Get specific player stats
+     * GET /api/history - Get recent game history
+     * GET /api/history/:gameId - Get specific game details
+
+4. Socket.io Events:
+   - Emit 'stats_update' when game ends with updated stats
+   - Send player stats when they connect
+
+5. Output Format:
+   - Provide ONLY the updated server/index.js code
+   - Add comments explaining new code sections
+   - Keep existing game logic intact
+   - Use modern ES6+ JavaScript
+
+CONSTRAINTS:
+- Do not change existing game mechanics
+- Keep code clean and well-organized
+- No external databases - use in-memory storage
+- Maintain compatibility with existing client code
